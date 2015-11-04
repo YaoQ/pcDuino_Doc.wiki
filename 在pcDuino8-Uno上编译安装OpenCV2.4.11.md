@@ -1,38 +1,78 @@
-本文档用于介绍pcDuino8 Uno(Ubuntu 14.04)上如何编译安装openCV 2.4.11。
+网上有很多教程教你如何安装OpenCV 2.×，但不是这出现编译错误，就是那出现依赖关系错误，各种乱象丛生。经过多次的尝试，终于成功地在pcDuino8 Uno(Ubuntu 14.04)上安装了OpenCV 2.4.11。下面就一步一步指导如何安装。
 
-####
-`sudo apt-get install update`
-####安装需要的库
-1.`sudo apt-get install python-pygame python-scipy python-numpy`
+启动pcDuino8 Uno，并连接网络。
 
-2. `sudo apt-get install python-pip`
+1.打开Linux终端，运行：
 
-3. `sudo pip install virtualenvwrapper`
+`sudo apt-get install python-pygame python-scipy python-numpy
+sudo apt-get install python-pip`
 
-4. `vim ~/.bashrc` 添加如下语句：
-> /usr/local/bin/virtualenvwrapper.sh
+2.升级pip
 
-5. `source ~/.bashrc`
+`sudo pip install --upgrade pip`
 
-6. `mkvirtualenv --system-site-packages env`
+3.安装一个虚拟环境
 
-7.
+`sudo pip install virtualenvwrapper`
+
+4.修改并切换环境变量
+
+`vi ~/.bashrc`
+添加如下内容：
+> source /usr/local/bin/virtualenvwrapper.sh
+
+5.重新加载bash文件
+
+`source ~/.bashrc`
+
+6.创建一个虚拟环境
+
+`mkvirtualenv --system-site-packages env`
+
+7.下载由Jay Rambhia编写的脚本：
+
 `wget https://raw.github.com/jayrambhia/Install-OpenCV/master/Ubuntu/2.4/opencv2_4_5.sh
-chmod +x opencv2_4_5.sh
-./opencv2_4_5.sh`
+chmod +x opencv2_4_5.sh`
 
-8. `wget -O OpenCV-2.4.11.zip http://sourceforge.net/projects/opencvlibrary/files/opencv-unix/2.4.11/opencv-2.4.11.zip/download`
+`./opencv2_4_5.sh`
 
-unzip OpenCv-2.4.11.zip
-cd opencv-2.4.11
-mkdir build
-cd build
+8.下载OpenCV源码
 
-unzip OpenCv-2.4.11.zip
-cd opencv-2.4.11
-mkdir build
-cd build
+`wget -O OpenCV-2.4.11.zip http://sourceforge.net/projects/opencvlibrary/files/opencv-unix/2.4.11/opencv-2.4.11.zip/download`
 
+9.编译并安装代码，需要花费相当长的时间
+
+`unzip OpenCv-2.4.11.zip`
+
+`cd opencv-2.4.11`
+
+`mkdir build`
+
+`cd build`
+
+`cmake -D CMAKE_BUILD_TYPE=RELEASE -D CMAKE_INSTALL_PREFIX=/usr/local -D WITH_TBB=ON -D BUILD_NEW_PYTHON_SUPPORT=ON -D INSTALL_C_EXAMPLES=ON -D INSTALL_PYTHON_EXAMPLES=ON -D BUILD_EXAMPLES=ON -D WITH_OPENMP=ON ..`
+
+`make -j4`
+
+`sudo make install`
+
+`sudo sh -c 'echo "/usr/local/lib" > /etc/ld.so.conf.d/opencv.conf'`
+
+`sudo ldconfig`
+
+10.至此OpenCV安装完成。
+
+11.测试，用一个开源的项目来测试编译的代码。
+
+`git clone https://github.com/shantnu/FaceDetect`
+
+`cd FaceDetect`
+
+`python face_detect.py abba.png haarcascade_frontalface_default.xml`
+
+![Detected](http://cnlearn.linksprite.com/wp-content/uploads/2015/10/41.png)
 
 ###参考
-1. [RasPi + OpenCV = Face Tracking](http://www.instructables.com/id/RasPi-OpenCV-Face-Tracking/?ALLSTEPS)
+
+1. [OpenCV安装](http://www.instructables.com/id/RasPi-OpenCV-Face-Tracking/?ALLSTEPS)
+2. [人脸识别](https://realpython.com/blog/python/face-recognition-with-python/)
