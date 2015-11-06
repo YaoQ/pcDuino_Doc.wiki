@@ -4,8 +4,8 @@
 
 1.打开Linux终端，运行：
 
-`sudo apt-get install python-pygame python-scipy python-numpy
-sudo apt-get install python-pip`
+`sudo apt-get install python-pygame python-scipy python-numpy`
+`sudo apt-get install python-pip`
 
 2.升级pip
 
